@@ -1,0 +1,229 @@
+1. The complete development flow
+Professional AI development workflow
+Understand the client brief
+
+Identify the user, problem, pain points, expected solution and definition of success.
+
+Understand before coding
+Inspect the actual data
+
+Understand what documents or records the application will process. Don't design the data pipeline blindly.
+
+Establish the repository
+
+Create a monorepo with frontend and backend, Git branches, project instructions and documentation.
+
+Define the architecture
+
+Draw how frontend, backend, database, ingestion and AI components communicate.
+
+Create a TODO roadmap
+
+Divide the architecture into small development phases and specific implementation tasks.
+
+Implement incrementally with AI
+
+Give the coding agent focused tasks. Review changes at intermediate checkpoints instead of blindly accepting everything.
+
+Build the data and AI pipeline
+
+Parse documents, store structured information, create chunks and embeddings, implement retrieval and improve answer grounding.
+
+Connect the complete application
+
+Integrate frontend, backend, authentication, database and AI services.
+
+Test and deploy
+
+Verify functionality, configure environments and secrets, build deployment processes and check the production application.
+
+This is the tutorial's overall engineering sequence, condensed into nine stages.
+
+The presenter emphasizes that preparation makes AI coding agents much more effective. He also recommends learning from the original starting repository rather than simply copying the finished result.
+
+2. The most important professional changes
+These are the practices that make the biggest difference.
+
+Change 1: Client brief before code
+An amateur approach:
+
+Build me an AI investigation application.
+
+A professional approach:
+
+Who uses the application?
+
+What problem are they experiencing?
+
+What data do they work with?
+
+What should the application do?
+
+What should it never do?
+
+How will we know the application is successful?
+
+In the video, the presenter first establishes the investment research firm's workflow, its analysts' problems, the desired chatbot and measurable time savings.
+
+Why this matters: AI agents need requirements, not just ideas.
+
+Change 2: Monorepo + AI agent instructions
+The tutorial uses a single Git repository containing frontend and backend.
+
+It also uses agent instruction files at multiple levels:
+
+Repository
+
+Root AGENTS.md
+
+Global project rules and architectural principles.
+
+Frontend instructions
+
+React conventions, UI structure, API usage.
+
+Backend instructions
+
+Python conventions, APIs, database and testing.
+
+The purpose is to make the coding agent aware of project-wide and module-specific rules.
+
+The presenter specifically explains that this allows the agent to reason across the entire repository rather than working with isolated snippets.
+
+Why this matters: You stop explaining the same architectural rules in every prompt.
+
+Change 3: Architecture diagram before implementation
+This is one of the biggest professional habits in the video.
+
+Don't just decide that you need React, Python and a database.
+
+Understand how they communicate.
+
+
+For example:
+
+Frontend sends requests to backend.
+
+Backend handles business logic.
+
+Database stores structured data.
+
+Ingestion pipeline processes source documents.
+
+Retrieval finds relevant information.
+
+AI generates grounded responses.
+
+The presenter creates an architecture diagram and keeps returning to it throughout development.
+
+Why this matters: When something fails, you can identify which component is responsible.
+
+Change 4: Small AI prompts instead of giant prompts
+This is probably the most important change to your daily development workflow.
+
+Unprofessional approach
+One giant instruction
+
+"Build the complete application with all features, database, AI, frontend and deployment."
+
+Large changes, difficult debugging, unclear ownership and limited review.
+
+Professional approach
+Small implementation cycles
+
+Implement authentication.
+Review the code.
+Run tests.
+Fix issues.
+Update documentation.
+Move to the next feature.
+The presenter explicitly warns that delegating too much to AI without intermediate review points creates a messy codebase. He prefers bite-sized prompts when the developer understands the problem.
+
+Change 5: Treat documentation as part of development
+The video repeatedly uses architecture documentation, agent rules and TODO lists.
+
+A professional project should have:
+
+File
+
+Why it exists
+
+README.md
+
+Explains the project
+
+AGENTS.md
+
+Guides coding agents
+
+ARCHITECTURE.md
+
+Explains system design
+
+TODO.md
+
+Tracks implementation
+
+DECISIONS.md
+
+Records technical decisions
+
+TESTING.md
+
+Explains verification
+
+CHANGELOG.md
+
+Tracks project changes
+
+These aren't decorative files. They help developers and coding agents maintain a consistent understanding of the project.
+
+Change 6: Build AI retrieval as an engineering pipeline
+The video goes beyond a basic document chatbot.
+
+Its progression is:
+
+Source documents
+Document parsing
+Extract and clean content
+Split into chunks
+Generate embeddings
+Store in PostgreSQL / pgvector
+Full-text indexing
+Hybrid retrieval
+Search agent
+Retrieve additional context ifneeded
+LLM generates groundedanswer
+Sources and citations
+The important innovation in the tutorial is its use of hybrid retrieval and an agentic search process.
+
+Semantic search finds conceptually related information.
+
+Full-text search finds exact words and identifiers.
+
+Hybrid search combines both.
+
+The retrieval agent can search again and retrieve surrounding chunks when more context is needed.
+
+The presenter explicitly describes the trade-off: better grounding may require more time and cost.
+
+Change 7: Professional integration and deployment
+The tutorial doesn't stop when the chatbot works locally.
+
+It demonstrates:
+
+Frontend and backend deployment.
+
+Environment variables.
+
+Secret management.
+
+Database connectivity.
+
+Updating deployments after code changes.
+
+The principles of CI/CD.
+
+One particularly important point: the presenter explains deployment as running the same application on a remote computer, with the correct startup commands and environment configuration.
+
+For our local-first investigation system, we will adapt these principles to offline installation rather than copy the video's cloud hosting setup.

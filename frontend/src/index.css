@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at 75% 35%, rgba(109, 61, 242, 0.42), transparent 55%),
+    linear-gradient(125deg, #160c2e 0%, #24144b 52%, #311b69 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
